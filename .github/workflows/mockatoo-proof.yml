@@ -38,5 +38,11 @@ jobs:
           MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
           MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
       - name: Explain skipped credential test
-        if: ${{ !secrets.MOCKATOO_TEST_EMAIL || !secrets.MOCKATOO_TEST_PASSWORD }}
-        run: echo '::notice::Full sign-in test skipped because Mockatoo credentials are not configured.'
+        if: always()
+        run: |
+          if [ -z "$MOCKATOO_TEST_EMAIL" ] || [ -z "$MOCKATOO_TEST_PASSWORD" ]; then
+            echo '::notice::Full sign-in test skipped because Mockatoo credentials are not configured.'
+          fi
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
