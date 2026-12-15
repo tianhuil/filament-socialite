@@ -4,7 +4,7 @@ on:
   push:
     branches: [mockatoo-proof]
   pull_request:
-    branches: [mockatoo-proof]
+    branches: [mockatoo-proof, mockatoo-filament-socialite-testing-docs]
 
 permissions:
   contents: read
