@@ -1,6 +1,7 @@
 name: Mockatoo proof
 
 on:
+  workflow_dispatch:
   push:
     branches: [mockatoo-proof]
   pull_request:
