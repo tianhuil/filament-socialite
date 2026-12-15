@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

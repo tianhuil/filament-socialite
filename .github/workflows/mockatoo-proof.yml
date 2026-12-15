@@ -1,0 +1,41 @@
+name: Mockatoo proof
+
+on:
+  push:
+    branches: [mockatoo-proof]
+  pull_request:
+    branches: [mockatoo-proof]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proof
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, intl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate --force
+      - run: php artisan vendor:publish --tag=filament-socialite-migrations --force
+      - run: php artisan migrate --force
+      - run: npm install --no-package-lock
+      - run: npx playwright install --with-deps chromium
+      - name: Run sign-in tests
+        run: npm run test:e2e
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
+      - name: Explain skipped credential test
+        if: ${{ !secrets.MOCKATOO_TEST_EMAIL || !secrets.MOCKATOO_TEST_PASSWORD }}
+        run: echo '::notice::Full sign-in test skipped because Mockatoo credentials are not configured.'
