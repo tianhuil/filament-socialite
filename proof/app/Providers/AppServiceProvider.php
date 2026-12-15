@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
             $app['request'],
             'mockatoo',
             'mockatoo-secret',
-            url('/admin/oauth/callback/github'),
+            url('/oauth/callback/github'),
         ), fn (MockatooGitHubProvider $provider) => $provider->useMockatoo(
             rtrim(config('services.mockatoo.origin'), '/'),
         )));
